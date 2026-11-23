@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BOSSGYM</string>
+
+    <!-- ===== Нижняя навигация ===== -->
+    <string name="nav_workout">Тренировка</string>
+    <string name="nav_progress">Прогресс</string>
+    <string name="nav_profile">Профиль</string>
+
+    <!-- ===== Главный экран ===== -->
+    <string name="workout_today_prefix">Сегодня, %1$s</string>
+    <string name="workout_progress_title">Выполнение тренировки</string>
+    <string name="workout_progress_remaining">Осталось %1$d %2$s</string>
+    <string name="workout_progress_done">Все упражнения выполнены</string>
+    <string name="workout_progress_counter">%1$d/%2$d</string>
+    <string name="workout_section_exercises">Упражнения</string>
+    <string name="workout_add_exercise">+ Добавить упражнение</string>
+    <string name="workout_empty_title">Упражнений пока нет</string>
+    <string name="workout_empty_subtitle">Добавь первое упражнение — и погнали работать</string>
+    <string name="workout_rename_title">Название тренировки</string>
+    <string name="workout_rename_hint">Например: Грудь + трицепс</string>
+
+    <!-- ===== Карточка упражнения ===== -->
+    <string name="exercise_weight_kg">%1$s кг</string>
+    <string name="exercise_bodyweight">Свой вес</string>
+    <string name="exercise_sets_progress">%1$d/%2$d</string>
+    <string name="exercise_scheme">%1$d подх. × %2$s</string>
+    <string name="exercise_check_description">Отметить упражнение выполненным</string>
+
+    <!-- ===== Диалоги и сообщения ===== -->
+    <string name="dialog_delete_title">Удалить упражнение?</string>
+    <string name="dialog_delete_message">«%1$s» и все его подходы будут удалены из тренировки.</string>
+    <string name="dialog_delete_confirm">Удалить</string>
+    <string name="dialog_cancel">Отмена</string>
+    <string name="dialog_save">Сохранить</string>
+
+    <!-- ===== Окно добавления упражнения ===== -->
+    <string name="add_exercise_title">Добавить упражнение</string>
+    <string name="add_exercise_search_hint">Поиск по справочнику</string>
+    <string name="add_exercise_all_groups">Все</string>
+    <string name="add_exercise_added">Добавлено</string>
+    <string name="add_exercise_already_in_workout">«%1$s» уже есть в тренировке</string>
+    <string name="add_exercise_success">Добавлено: %1$s</string>
+    <string name="add_exercise_empty">Ничего не найдено</string>
+
+    <!-- ===== Экраны в разработке ===== -->
+    <string name="under_development_badge">Экран в разработке</string>
+    <string name="progress_screen_subtitle">Здесь появятся графики объёма и рабочего веса, личные рекорды и активность за неделю.</string>
+    <string name="profile_screen_subtitle">Здесь появятся статистика зала, единицы измерения, тема оформления и настройки таймера отдыха.</string>
+
+    <!-- ===== Экран «Новое упражнение» (неделя 6) ===== -->
+    <string name="new_exercise_title_create">Новое упражнение</string>
+    <string name="new_exercise_title_edit">Изменить упражнение</string>
+    <string name="new_exercise_label_exercise">Упражнение</string>
+    <string name="new_exercise_pick_hint">Выберите упражнение</string>
+    <string name="new_exercise_label_rest">Отдых (сек)</string>
+    <string name="new_exercise_label_note">Заметка</string>
+    <string name="new_exercise_note_hint">Необязательно</string>
+    <string name="new_exercise_label_sets">Подходы</string>
+    <string name="new_exercise_col_set">Сет</string>
+    <string name="new_exercise_col_weight">Кг</string>
+    <string name="new_exercise_col_reps">Пов</string>
+    <string name="new_exercise_add_set">+ Добавить подход</string>
+    <string name="new_exercise_save">Сохранить</string>
+    <string name="new_exercise_error_pick_exercise">Выберите упражнение из списка</string>
+    <string name="new_exercise_error_sets">Добавьте хотя бы один подход</string>
+    <string name="new_exercise_error_weight">Вес не может быть отрицательным</string>
+    <string name="new_exercise_error_reps">Повторения должны быть больше нуля</string>
+    <string name="new_exercise_saved">Упражнение сохранено</string>
+
+    <!-- ===== Экран «Упражнение» и таймер отдыха (неделя 7) ===== -->
+    <string name="exercise_detail_current_weight">Текущий вес</string>
+    <string name="exercise_detail_best_weight">Лучший вес</string>
+    <string name="exercise_detail_sets_count">Подходов</string>
+    <string name="exercise_detail_reps_count">Повторений</string>
+    <string name="exercise_detail_total_volume">Общий объём</string>
+    <string name="exercise_detail_volume_kg">%1$s кг</string>
+    <string name="exercise_detail_timer_label">Таймер отдыха</string>
+    <string name="exercise_detail_start_timer">Старт (%1$d сек)</string>
+    <string name="exercise_detail_pause_timer">Пауза</string>
+    <string name="exercise_detail_reset_timer">Сброс</string>
+    <string name="exercise_detail_col_set">Сет</string>
+    <string name="exercise_detail_col_weight">Вес</string>
+    <string name="exercise_detail_col_reps">Пов</string>
+    <string name="exercise_detail_col_status">Статус</string>
+    <string name="exercise_detail_show_record">Показать рекорд</string>
+    <string name="exercise_detail_record_title">Личный рекорд</string>
+    <string name="exercise_detail_record_message">Лучший рабочий вес в упражнении «%1$s» — %2$s кг.</string>
+    <string name="exercise_detail_record_empty">Рекорда пока нет — выполните первый подход.</string>
+    <string name="exercise_detail_new_record">Новый личный рекорд: %1$s кг!</string>
+    <string name="exercise_row_actions_open">Открыть</string>
+    <string name="exercise_row_actions_edit">Редактировать</string>
+    <string name="exercise_row_actions_delete">Удалить</string>
+
+    <!-- ===== Экран «Прогресс» (недели 8–9) ===== -->
+    <string name="progress_title">Прогресс</string>
+    <string name="progress_stat_workouts">Тренировок</string>
+    <string name="progress_stat_volume">Объём</string>
+    <string name="progress_stat_volume_value">%1$s т</string>
+    <string name="progress_stat_volume_delta">%1$+d за неделю</string>
+    <string name="progress_stat_best_result">Лучший результат</string>
+    <string name="progress_stat_avg_workout">Ср. тренировка</string>
+    <string name="progress_stat_avg_workout_value">%1$d мин</string>
+    <string name="progress_total_volume_row">Общий объём</string>
+    <string name="progress_chart_title">Прогресс веса</string>
+    <string name="progress_toggle_weight">Вес</string>
+    <string name="progress_toggle_reps">Повт.</string>
+    <string name="progress_toggle_volume">Объём</string>
+    <string name="progress_week_activity">Активность на неделе</string>
+    <string name="progress_records">Личные рекорды</string>
+    <string name="progress_empty_title">Пока нет данных</string>
+    <string name="progress_empty_subtitle">Заверши хотя бы одну тренировку — здесь появится статистика</string>
+    <string name="progress_history_button">История тренировок</string>
+
+    <!-- ===== Экран «Профиль» и настройки (неделя 10) ===== -->
+    <string name="profile_title">Профиль</string>
+    <string name="profile_member_since">В зале с %1$d года</string>
+    <string name="profile_stat_years">Стаж</string>
+    <string name="profile_stat_years_value">%1$s года</string>
+    <string name="profile_stat_workouts">Тренировок</string>
+    <string name="profile_stat_weight">Рабочий вес</string>
+    <string name="profile_stat_avg_time">Ср. время</string>
+    <string name="profile_section_settings">Настройки</string>
+    <string name="profile_default_rest">Таймер отдыха по умолчанию</string>
+    <string name="profile_auto_timer">Автоматический таймер</string>
+    <string name="profile_sound">Звуковые уведомления</string>
+    <string name="profile_section_interface">Интерфейс и единицы</string>
+    <string name="profile_weight_units">Единицы веса</string>
+    <string name="profile_theme">Тема оформления</string>
+    <string name="profile_unit_kg">Кг</string>
+    <string name="profile_unit_lb">Фунты</string>
+    <string name="profile_theme_dark">Тёмная</string>
+    <string name="profile_theme_light">Светлая</string>
+    <string name="profile_section_data">Данные</string>
+    <string name="profile_export_pdf">Экспорт дневника в PDF</string>
+    <string name="profile_export_success">Дневник сохранён: %1$s</string>
+    <string name="profile_export_empty">Сначала завершите хотя бы одну тренировку</string>
+    <string name="profile_edit_name">Изменить имя</string>
+    <string name="profile_default_name">Спортсмен BOSSGYM</string>
+
+    <!-- ===== Экран «Тренировка завершена» (неделя 11) ===== -->
+    <string name="finish_title">Готово!</string>
+    <string name="finish_subtitle_done">Тренировка завершена</string>
+    <string name="finish_summary">%1$s · %2$d %3$s</string>
+    <string name="finish_time">Время</string>
+    <string name="finish_time_value">%1$d мин</string>
+    <string name="finish_sets">Подходов</string>
+    <string name="finish_volume">Объём</string>
+    <string name="finish_volume_value">%1$s кг</string>
+    <string name="finish_new_records_title">Новые рекорды</string>
+    <string name="finish_no_records">В этот раз без новых рекордов — в следующий раз получится!</string>
+    <string name="finish_close">Готово</string>
+    <string name="finish_button">Завершить тренировку</string>
+    <string name="finish_confirm_title">Завершить тренировку?</string>
+    <string name="finish_confirm_message">Итоги будут сохранены, а тренировку можно будет посмотреть в истории.</string>
+    <string name="finish_percent">План тренировки выполнен на %1$d%%.</string>
+    <string name="finish_record_sentence">Вы улучшили личный рекорд в упражнении «%1$s» — %2$s кг!</string>
+    <string name="workout_exercises_count_word">упражнений</string>
+
+    <!-- ===== История тренировок — «изюминка» (неделя 11) ===== -->
+    <string name="history_title">История тренировок</string>
+    <string name="history_search_hint">Поиск по названию тренировки</string>
+    <string name="history_empty">Тренировок пока нет</string>
+    <string name="history_item_subtitle">%1$s упр. · %2$s кг</string>
+</resources>

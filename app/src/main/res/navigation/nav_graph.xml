@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/workoutFragment">
+
+    <!-- Экран 1 — главный: тренировка текущего дня. -->
+    <fragment
+        android:id="@+id/workoutFragment"
+        android:name="com.bossgym.app.ui.workout.WorkoutFragment"
+        android:label="@string/nav_workout"
+        tools:layout="@layout/fragment_workout"
+        xmlns:tools="http://schemas.android.com/tools" />
+
+    <!-- Экран 2 — создание и редактирование упражнения тренировки. -->
+    <fragment
+        android:id="@+id/newExerciseFragment"
+        android:name="com.bossgym.app.ui.workout.NewExerciseFragment"
+        android:label="@string/new_exercise_title_create"
+        tools:layout="@layout/fragment_new_exercise"
+        xmlns:tools="http://schemas.android.com/tools" />
+
+    <!-- Экран 3 — упражнение тренировки: подходы, рекорд, таймер отдыха. -->
+    <fragment
+        android:id="@+id/exerciseDetailFragment"
+        android:name="com.bossgym.app.ui.workout.ExerciseDetailFragment"
+        android:label="@string/nav_workout"
+        tools:layout="@layout/fragment_exercise_detail"
+        xmlns:tools="http://schemas.android.com/tools" />
+
+    <!-- Экран 4 — прогресс: статистика, график и личные рекорды. -->
+    <fragment
+        android:id="@+id/progressFragment"
+        android:name="com.bossgym.app.ui.progress.ProgressFragment"
+        android:label="@string/nav_progress"
+        tools:layout="@layout/fragment_progress"
+        xmlns:tools="http://schemas.android.com/tools" />
+
+    <!-- Экран 5 — профиль и настройки. Пока в разработке. -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.bossgym.app.ui.profile.ProfileFragment"
+        android:label="@string/nav_profile" />
+
+    <!-- Экран истории тренировок. Пока в разработке. -->
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.bossgym.app.ui.progress.HistoryFragment"
+        android:label="@string/history_title" />
+</navigation>

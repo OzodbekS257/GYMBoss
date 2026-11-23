@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Строка таблицы подходов: номер, поле веса, поле повторений, удаление. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rowSetInput"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/spacing_sm"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+        android:id="@+id/tvSetNumber"
+        android:layout_width="28dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/accent"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="01" />
+
+    <EditText
+        android:id="@+id/etWeight"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:layout_marginEnd="@dimen/spacing_sm"
+        android:layout_weight="1"
+        android:autofillHints=""
+        android:background="@drawable/bg_set_row"
+        android:gravity="center"
+        android:hint="0"
+        android:importantForAutofill="no"
+        android:inputType="numberDecimal"
+        android:maxLines="1"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_tertiary" />
+
+    <EditText
+        android:id="@+id/etReps"
+        android:layout_width="0dp"
+        android:layout_height="44dp"
+        android:layout_marginEnd="@dimen/spacing_sm"
+        android:layout_weight="1"
+        android:autofillHints=""
+        android:background="@drawable/bg_set_row"
+        android:gravity="center"
+        android:hint="10"
+        android:importantForAutofill="no"
+        android:inputType="number"
+        android:maxLines="1"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_tertiary" />
+
+    <ImageButton
+        android:id="@+id/btnRemoveSet"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:background="@drawable/bg_circle_icon_button_danger"
+        android:contentDescription="@string/dialog_delete_confirm"
+        android:padding="8dp"
+        android:src="@drawable/ic_remove" />
+
+</LinearLayout>

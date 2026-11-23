@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Гантель: иконка вкладки «Тренировка». -->
+    <path
+        android:fillColor="@android:color/white"
+        android:pathData="M20.57,14.86l1.43,-1.43 -1.41,-1.41 -1.43,1.43 -5.6,-5.6 1.43,-1.43 -1.41,-1.41 -1.43,1.43 -1.41,-1.41 -2.83,2.83 1.41,1.41 -1.43,1.43 1.41,1.41 -1.43,1.43 1.41,1.41 1.43,-1.43 5.6,5.6 -1.43,1.43 1.41,1.41 1.43,-1.43 1.41,1.41 2.83,-2.83z" />
+</vector>

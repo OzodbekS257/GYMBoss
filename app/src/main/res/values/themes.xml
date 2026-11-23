@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        Тема приложения. Макет сделан только в тёмном варианте, поэтому за
+        основу взята тёмная тема Material 3 — светлого варианта нет и система
+        его не подставит.
+    -->
+    <style name="Theme.BossGym" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">@color/accent_24</item>
+        <item name="colorOnPrimaryContainer">@color/accent_light</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorError">@color/danger</item>
+
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorSurfaceVariant">@color/surface_input</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/divider</item>
+
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
+
+        <item name="materialAlertDialogTheme">@style/Theme.BossGym.Dialog</item>
+        <item name="bottomSheetDialogTheme">@style/Theme.BossGym.BottomSheet</item>
+    </style>
+
+    <!-- ===== Диалоги ===== -->
+    <style name="Theme.BossGym.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorSurface">@color/surface_elevated</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.BossGym.Button.Text</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.BossGym.Button.Text.Danger</item>
+    </style>
+
+    <style name="Widget.BossGym.Button.Text" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="Widget.BossGym.Button.Text.Danger">
+        <item name="android:textColor">@color/danger</item>
+    </style>
+
+    <!-- ===== Нижнее окно выбора упражнения ===== -->
+    <style name="Theme.BossGym.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.BossGym.BottomSheet</item>
+    </style>
+
+    <style name="Widget.BossGym.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/surface_elevated</item>
+    </style>
+
+    <!-- ===== Типографика ===== -->
+    <style name="TextAppearance.BossGym.ScreenTitle" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TextAppearance.BossGym.SectionLabel" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="TextAppearance.BossGym.CardTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.BossGym.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- ===== Карточки ===== -->
+    <style name="Widget.BossGym.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/surface_card</item>
+        <item name="cardCornerRadius">@dimen/radius_card</item>
+        <item name="cardElevation">0dp</item>
+        <item name="rippleColor">@color/ripple</item>
+    </style>
+
+    <!-- Кнопка «Добавить упражнение»: пунктирная рамка, как в макете. -->
+    <style name="Widget.BossGym.Button.AddExercise" parent="Widget.Material3.Button.TextButton">
+        <item name="android:background">@drawable/bg_dashed_button</item>
+        <item name="android:textColor">@color/accent</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!--
+        Пилюля-переключатель: пресеты времени отдыха, вкладки «Вес / Повт. /
+        Объём» на экране прогресса, единицы измерения и тема в настройках.
+        Выбранное состояние переключается кодом через isSelected — то же
+        визуальное поведение, что и у чипов, но без зависимости от ChipGroup
+        там, где нужен один ряд из 2–4 равных вариантов.
+    -->
+    <style name="Widget.BossGym.PillOption" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">44dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_marginEnd">0dp</item>
+        <item name="android:background">@drawable/bg_pill_button</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- Чипы фильтра по группам мышц в окне добавления упражнения. -->
+    <style name="Widget.BossGym.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_container</item>
+        <item name="android:textColor">@color/chip_label</item>
+        <item name="chipStrokeColor">@color/chip_stroke</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <item name="chipCornerRadius">16dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipIconVisible">false</item>
+        <item name="closeIconVisible">false</item>
+        <item name="ensureMinTouchTargetSize">false</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+</resources>

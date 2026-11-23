@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Счётчик «1/6» справа от заголовка списка упражнений. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/surface_input" />
+    <corners android:radius="8dp" />
+</shape>

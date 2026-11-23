@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Экран 2 — «Новое упражнение».
+
+    Полноценная форма конфигурации упражнения: выбор из справочника, время
+    отдыха, заметка и таблица подходов с весом и повторениями.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <!-- ===== Шапка ===== -->
+    <ImageButton
+        android:id="@+id/btnBack"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="@dimen/spacing_lg"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:background="@drawable/bg_circle_icon_button"
+        android:contentDescription="@null"
+        android:padding="10dp"
+        android:src="@drawable/ic_back"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvScreenTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_md"
+        android:layout_marginEnd="@dimen/spacing_lg"
+        android:gravity="center_vertical"
+        android:textAppearance="@style/TextAppearance.BossGym.ScreenTitle"
+        android:textSize="20sp"
+        app:layout_constraintTop_toTopOf="@id/btnBack"
+        app:layout_constraintBottom_toBottomOf="@id/btnBack"
+        app:layout_constraintStart_toEndOf="@id/btnBack"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:text="НОВОЕ УПРАЖНЕНИЕ" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollContent"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/spacing_lg"
+        app:layout_constraintTop_toBottomOf="@id/btnBack"
+        app:layout_constraintBottom_toTopOf="@id/btnSave"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/spacing_lg"
+            android:paddingEnd="@dimen/spacing_lg">
+
+            <!-- ===== Выбор упражнения ===== -->
+            <TextView
+                style="@style/TextAppearance.BossGym.SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/new_exercise_label_exercise" />
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilExercise"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                app:boxBackgroundColor="@color/surface_input"
+                app:boxStrokeWidth="0dp"
+                app:hintEnabled="false">
+
+                <AutoCompleteTextView
+                    android:id="@+id/actvExercise"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:hint="@string/new_exercise_pick_hint"
+                    android:inputType="none"
+                    android:textColor="@color/text_primary"
+                    android:textColorHint="@color/text_tertiary" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- ===== Время отдыха ===== -->
+            <TextView
+                style="@style/TextAppearance.BossGym.SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:text="@string/new_exercise_label_rest" />
+
+            <LinearLayout
+                android:id="@+id/groupRestPresets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/optionRest30" style="@style/Widget.BossGym.PillOption" android:text="30" />
+                <TextView android:id="@+id/optionRest60" style="@style/Widget.BossGym.PillOption" android:layout_marginStart="@dimen/spacing_sm" android:text="60" />
+                <TextView android:id="@+id/optionRest90" style="@style/Widget.BossGym.PillOption" android:layout_marginStart="@dimen/spacing_sm" android:text="90" />
+                <TextView android:id="@+id/optionRest120" style="@style/Widget.BossGym.PillOption" android:layout_marginStart="@dimen/spacing_sm" android:text="120" />
+            </LinearLayout>
+
+            <!-- ===== Заметка ===== -->
+            <TextView
+                style="@style/TextAppearance.BossGym.SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:text="@string/new_exercise_label_note" />
+
+            <EditText
+                android:id="@+id/etNote"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:autofillHints=""
+                android:background="@drawable/bg_search_field"
+                android:hint="@string/new_exercise_note_hint"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:paddingStart="@dimen/spacing_md"
+                android:paddingEnd="@dimen/spacing_md"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_tertiary" />
+
+            <!-- ===== Подходы ===== -->
+            <TextView
+                style="@style/TextAppearance.BossGym.SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:text="@string/new_exercise_label_sets" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="28dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/new_exercise_col_set"
+                    android:textAppearance="@style/TextAppearance.BossGym.Caption" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/new_exercise_col_weight"
+                    android:textAppearance="@style/TextAppearance.BossGym.Caption" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="@dimen/spacing_sm"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="@string/new_exercise_col_reps"
+                    android:textAppearance="@style/TextAppearance.BossGym.Caption" />
+
+                <View android:layout_width="32dp" android:layout_height="1dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/containerSets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                tools:ignore="UselessParent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAddSet"
+                style="@style/Widget.BossGym.Button.AddExercise"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:text="@string/new_exercise_add_set" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSave"
+        android:layout_width="0dp"
+        android:layout_height="52dp"
+        android:layout_marginStart="@dimen/spacing_lg"
+        android:layout_marginEnd="@dimen/spacing_lg"
+        android:layout_marginBottom="@dimen/spacing_lg"
+        android:background="@drawable/bg_gradient_button"
+        android:text="@string/new_exercise_save"
+        android:textColor="@android:color/white"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/loadingIndicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:indicatorColor="@color/accent"
+        app:layout_constraintTop_toTopOf="@id/scrollContent"
+        app:layout_constraintBottom_toBottomOf="@id/scrollContent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

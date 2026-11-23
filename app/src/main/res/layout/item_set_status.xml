@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/rowSetStatus"
+    android:layout_width="match_parent"
+    android:layout_height="52dp"
+    android:layout_marginTop="@dimen/spacing_sm"
+    android:background="@drawable/bg_set_row"
+    android:gravity="center_vertical"
+    android:paddingStart="@dimen/spacing_md"
+    android:paddingEnd="@dimen/spacing_md">
+
+    <TextView
+        android:id="@+id/tvSetNumber"
+        android:layout_width="32dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/accent"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        tools:text="01" />
+
+    <TextView
+        android:id="@+id/tvSetWeight"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textColor="@color/text_primary"
+        android:textStyle="bold"
+        tools:text="80 кг" />
+
+    <TextView
+        android:id="@+id/tvSetReps"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:textColor="@color/text_primary"
+        tools:text="12" />
+
+    <ImageView
+        android:id="@+id/ivSetStatus"
+        android:layout_width="@dimen/exercise_check_size"
+        android:layout_height="@dimen/exercise_check_size"
+        android:layout_marginStart="@dimen/spacing_sm"
+        android:background="@drawable/bg_check_done"
+        android:contentDescription="@string/exercise_check_description"
+        android:padding="5dp"
+        android:src="@drawable/ic_check"
+        tools:ignore="ContentDescription" />
+
+</LinearLayout>

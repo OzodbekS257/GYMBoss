@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Резервная копия включает базу тренировок. -->
+<full-backup-content>
+    <include domain="database" path="bossgym.db" />
+</full-backup-content>
