@@ -20,6 +20,10 @@ object Formatters {
     fun formatDayAndMonth(date: LocalDate): String =
         "${date.dayOfMonth} ${MONTHS_GENITIVE[date.monthValue - 1]}"
 
+    /** «8 сентября 2026» — используется в истории тренировок и PDF-дневнике. */
+    fun formatFullDate(date: LocalDate): String =
+        "${formatDayAndMonth(date)} ${date.year}"
+
     /**
      * Вес без лишнего «,0»: 85.0 → «85», 82.5 → «82,5».
      */

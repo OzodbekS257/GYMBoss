@@ -41,4 +41,9 @@ class FormattersTest {
         assertEquals(one, Formatters.plural(21, one, few, many))
         assertEquals(few, Formatters.plural(22, one, few, many))
     }
+
+    @Test
+    fun `дата с годом для истории и PDF-дневника`() {
+        assertEquals("8 сентября 2025", Formatters.formatFullDate(LocalDate.of(2025, 9, 8)))
+    }
 }

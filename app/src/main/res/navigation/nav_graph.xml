@@ -42,9 +42,11 @@
         android:name="com.bossgym.app.ui.profile.ProfileFragment"
         android:label="@string/nav_profile" />
 
-    <!-- Экран истории тренировок. Пока в разработке. -->
+    <!-- История тренировок с поиском по названию. -->
     <fragment
         android:id="@+id/historyFragment"
-        android:name="com.bossgym.app.ui.progress.HistoryFragment"
-        android:label="@string/history_title" />
+        android:name="com.bossgym.app.ui.history.HistoryFragment"
+        android:label="@string/history_title"
+        tools:layout="@layout/fragment_history"
+        xmlns:tools="http://schemas.android.com/tools" />
 </navigation>
