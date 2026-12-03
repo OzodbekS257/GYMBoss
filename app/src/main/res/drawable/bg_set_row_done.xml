@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Поле подхода в выполненном состоянии (подсветка успеха). -->
+<!-- Строка выполненного подхода: подложка с лёгким зелёным оттенком. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <corners android:radius="@dimen/radius_small" />

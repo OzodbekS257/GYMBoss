@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Экран 5 — «Профиль».
+
+    Статистика зала и настройки на Jetpack DataStore: таймер отдыха по
+    умолчанию, автозапуск, звук, единицы веса и тема оформления (неделя 10).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <TextView
+        android:id="@+id/tvScreenTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_lg"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:text="@string/profile_title"
+        android:textAppearance="@style/TextAppearance.BossGym.ScreenTitle"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/spacing_lg"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/spacing_xl"
+        app:layout_constraintTop_toBottomOf="@id/tvScreenTitle"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/spacing_lg"
+            android:paddingEnd="@dimen/spacing_lg">
+
+            <!-- ===== Карточка профиля ===== -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.BossGym.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/spacing_lg">
+
+                    <TextView
+                        android:id="@+id/tvAvatarLetter"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_circle_surface"
+                        android:gravity="center"
+                        android:textColor="@color/accent"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        tools:text="A" />
+
+                    <LinearLayout
+                        android:id="@+id/rowEditName"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/spacing_lg"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvUserName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.BossGym.CardTitle"
+                            android:textSize="17sp"
+                            tools:text="Алексей М." />
+
+                        <TextView
+                            android:id="@+id/tvMemberSince"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textAppearance="@style/TextAppearance.BossGym.Caption"
+                            tools:text="В зале с 2022 года" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="@string/profile_edit_name"
+                        android:src="@drawable/ic_edit" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ===== Статистика ===== -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:orientation="horizontal">
+
+                <include android:id="@+id/tileYears" layout="@layout/item_stat_tile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                <include android:id="@+id/tileWorkouts" layout="@layout/item_stat_tile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_md" android:layout_weight="1" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:orientation="horizontal">
+
+                <include android:id="@+id/tileWeight" layout="@layout/item_stat_tile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                <include android:id="@+id/tileAvgTime" layout="@layout/item_stat_tile" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/spacing_md" android:layout_weight="1" />
+            </LinearLayout>
+
+            <!-- ===== Настройки ===== -->
+            <TextView
+                style="@style/TextAppearance.BossGym.SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:text="@string/profile_section_settings" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:text="@string/profile_default_rest"
+                android:textAppearance="@style/TextAppearance.BossGym.CardTitle" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_sm"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/optionRest60" style="@style/Widget.BossGym.PillOption" android:text="60 с" />
+                <TextView android:id="@+id/optionRest90" style="@style/Widget.BossGym.PillOption" android:layout_marginStart="@dimen/spacing_sm" android:text="90 с" />
+                <TextView android:id="@+id/optionRest120" style="@style/Widget.BossGym.PillOption" android:layout_marginStart="@dimen/spacing_sm" android:text="120 с" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_lg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/profile_auto_timer"
+                    android:textAppearance="@style/TextAppearance.BossGym.CardTitle" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchAutoTimer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:thumbTint="@android:color/white"
+                    app:trackTint="@drawable/bg_switch_track" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/profile_sound"
+                    android:textAppearance="@style/TextAppearance.BossGym.CardTitle" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchSound"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:thumbTint="@android:color/white"
+                    app:trackTint="@drawable/bg_switch_track" />
+            </LinearLayout>
+
+            <!-- ===== Интерфейс и единицы ===== -->
+            <TextView
+                style="@style/TextAppearance.BossGym.SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:text="@string/profile_section_interface" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/profile_weight_units"
+                    android:textAppearance="@style/TextAppearance.BossGym.CardTitle" />
+
+                <TextView android:id="@+id/optionUnitKg" style="@style/Widget.BossGym.PillOption" android:layout_width="wrap_content" android:layout_weight="0" android:minWidth="64dp" android:paddingStart="@dimen/spacing_md" android:paddingEnd="@dimen/spacing_md" android:text="@string/profile_unit_kg" />
+                <TextView android:id="@+id/optionUnitLb" style="@style/Widget.BossGym.PillOption" android:layout_width="wrap_content" android:layout_marginStart="@dimen/spacing_xs" android:layout_weight="0" android:minWidth="64dp" android:paddingStart="@dimen/spacing_md" android:paddingEnd="@dimen/spacing_md" android:text="@string/profile_unit_lb" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/profile_theme"
+                    android:textAppearance="@style/TextAppearance.BossGym.CardTitle" />
+
+                <TextView android:id="@+id/optionThemeDark" style="@style/Widget.BossGym.PillOption" android:layout_width="wrap_content" android:layout_weight="0" android:minWidth="72dp" android:paddingStart="@dimen/spacing_md" android:paddingEnd="@dimen/spacing_md" android:text="@string/profile_theme_dark" />
+                <TextView android:id="@+id/optionThemeLight" style="@style/Widget.BossGym.PillOption" android:layout_width="wrap_content" android:layout_marginStart="@dimen/spacing_xs" android:layout_weight="0" android:minWidth="72dp" android:paddingStart="@dimen/spacing_md" android:paddingEnd="@dimen/spacing_md" android:text="@string/profile_theme_light" />
+            </LinearLayout>
+
+            <!-- ===== Данные ===== -->
+            <TextView
+                style="@style/TextAppearance.BossGym.SectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_xl"
+                android:text="@string/profile_section_data" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExportPdf"
+                style="@style/Widget.BossGym.Button.AddExercise"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_md"
+                android:drawableStart="@drawable/ic_share"
+                android:drawablePadding="@dimen/spacing_sm"
+                android:text="@string/profile_export_pdf" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

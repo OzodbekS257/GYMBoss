@@ -36,13 +36,15 @@
         tools:layout="@layout/fragment_progress"
         xmlns:tools="http://schemas.android.com/tools" />
 
-    <!-- Экран 5 — профиль и настройки. Пока в разработке. -->
+    <!-- Экран 5 — профиль и настройки на DataStore. -->
     <fragment
         android:id="@+id/profileFragment"
         android:name="com.bossgym.app.ui.profile.ProfileFragment"
-        android:label="@string/nav_profile" />
+        android:label="@string/nav_profile"
+        tools:layout="@layout/fragment_profile"
+        xmlns:tools="http://schemas.android.com/tools" />
 
-    <!-- История тренировок с поиском по названию. -->
+    <!-- Экран «История тренировок»: открывается кнопкой на экране прогресса. -->
     <fragment
         android:id="@+id/historyFragment"
         android:name="com.bossgym.app.ui.history.HistoryFragment"

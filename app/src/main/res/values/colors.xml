@@ -1,11 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- ===== Фон и поверхности (тёмная тема — единственная в макете) ===== -->
-    <color name="background">#0B0B0D</color>
-    <color name="surface_card">#17171B</color>
-    <color name="surface_elevated">#1E1E24</color>
-    <color name="surface_input">#202027</color>
-    <color name="divider">#26262D</color>
+    <!--
+        Палитра по умолчанию — светлая. Тёмные значения тех же имён лежат в
+        values-night/colors.xml и подставляются системой автоматически.
+    -->
+    <!-- ===== Фон и поверхности ===== -->
+    <color name="background">#F5F5F7</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_elevated">#FFFFFF</color>
+    <color name="surface_input">#EDEDF1</color>
+    <color name="divider">#E1E1E8</color>
+
+    <!-- Текст и иконки поверх заливки акцентом — белые в обеих темах. -->
+    <color name="on_accent">#FFFFFF</color>
+    <!-- Текст на светлой оранжевой плашке (colorOnPrimaryContainer). -->
+    <color name="on_accent_container">#B84400</color>
 
     <!-- ===== Акцент бренда ===== -->
     <color name="accent">#FF7A1A</color>
@@ -21,9 +30,9 @@
     <color name="danger">#FF453A</color>
 
     <!-- ===== Текст ===== -->
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#9A9AA2</color>
-    <color name="text_tertiary">#6B6B73</color>
+    <color name="text_primary">#121216</color>
+    <color name="text_secondary">#5C5C66</color>
+    <color name="text_tertiary">#8B8B95</color>
 
-    <color name="ripple">#1FFFFFFF</color>
+    <color name="ripple">#1F000000</color>
 </resources>

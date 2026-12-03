@@ -81,14 +81,14 @@ class ProgressFragment : Fragment() {
 
         chart.axisLeft.apply {
             setDrawGridLines(true)
-            gridColor = Color.parseColor("#26262D")
-            textColor = Color.parseColor("#9A9AA2")
+            gridColor = resources.getColor(R.color.divider, null)
+            textColor = resources.getColor(R.color.text_secondary, null)
             axisMinimum = 0f
         }
         chart.xAxis.apply {
             position = XAxis.XAxisPosition.BOTTOM
             setDrawGridLines(false)
-            textColor = Color.parseColor("#9A9AA2")
+            textColor = resources.getColor(R.color.text_secondary, null)
             granularity = 1f
         }
     }
@@ -180,7 +180,7 @@ class ProgressFragment : Fragment() {
         options.forEach { (view, metric) ->
             val isSelected = metric == selected
             view.setBackgroundResource(if (isSelected) R.drawable.bg_pill_button_selected else R.drawable.bg_pill_button)
-            view.setTextColor(resources.getColor(if (isSelected) R.color.text_primary else R.color.text_secondary, null))
+            view.setTextColor(resources.getColor(if (isSelected) R.color.on_accent else R.color.text_secondary, null))
         }
     }
 

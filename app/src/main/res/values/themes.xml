@@ -2,15 +2,15 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-        Тема приложения. Макет сделан только в тёмном варианте, поэтому за
-        основу взята тёмная тема Material 3 — светлого варианта нет и система
-        его не подставит.
+        Тема приложения. Основа — DayNight: светлая или тёмная палитра берётся
+        из values/colors.xml и values-night/colors.xml. Какую из них показать,
+        решает выбор в профиле (см. BossGymApplication.applyTheme).
     -->
-    <style name="Theme.BossGym" parent="Theme.Material3.Dark.NoActionBar">
+    <style name="Theme.BossGym" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/accent</item>
         <item name="colorOnPrimary">#FFFFFF</item>
         <item name="colorPrimaryContainer">@color/accent_24</item>
-        <item name="colorOnPrimaryContainer">@color/accent_light</item>
+        <item name="colorOnPrimaryContainer">@color/on_accent_container</item>
         <item name="colorSecondary">@color/accent</item>
         <item name="colorError">@color/danger</item>
 
@@ -23,7 +23,8 @@
 
         <item name="android:statusBarColor">@color/background</item>
         <item name="android:navigationBarColor">@color/background</item>
-        <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="23">@bool/light_system_bars</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/light_system_bars</item>
 
         <item name="materialAlertDialogTheme">@style/Theme.BossGym.Dialog</item>
         <item name="bottomSheetDialogTheme">@style/Theme.BossGym.BottomSheet</item>

@@ -147,7 +147,7 @@ class NewExerciseFragment : Fragment() {
             val isSelected = seconds == selectedSeconds
             view.isSelected = isSelected
             view.setBackgroundResource(if (isSelected) R.drawable.bg_pill_button_selected else R.drawable.bg_pill_button)
-            view.setTextColor(resources.getColor(if (isSelected) R.color.text_primary else R.color.text_secondary, null))
+            view.setTextColor(resources.getColor(if (isSelected) R.color.on_accent else R.color.text_secondary, null))
         }
     }
 

@@ -6,6 +6,7 @@ import com.bossgym.app.BossGymApplication
 import com.bossgym.app.viewmodels.AddExerciseViewModel
 import com.bossgym.app.viewmodels.ExerciseDetailViewModel
 import com.bossgym.app.viewmodels.NewExerciseViewModel
+import com.bossgym.app.viewmodels.ProfileViewModel
 import com.bossgym.app.viewmodels.ProgressViewModel
 import com.bossgym.app.viewmodels.WorkoutViewModel
 
@@ -34,6 +35,9 @@ class ViewModelFactory(private val application: BossGymApplication) : ViewModelP
 
             modelClass.isAssignableFrom(ProgressViewModel::class.java) ->
                 ProgressViewModel(repository) as T
+
+            modelClass.isAssignableFrom(ProfileViewModel::class.java) ->
+                ProfileViewModel(repository, application.settingsRepository) as T
 
             else -> throw IllegalArgumentException("Неизвестный класс ViewModel: ${modelClass.name}")
         }
